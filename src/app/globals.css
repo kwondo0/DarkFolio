@@ -157,6 +157,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .game-controls { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: 16px; }
 .game-status { margin: 0; color: #a7a3ad; font-size: 11px; }
 .game-controls .button { min-width: 126px; }
+.game-actions { display: flex; gap: 9px; }
+.game-slide-button { touch-action: none; user-select: none; }
 .game-storage-warning { margin: 12px 0 0; color: #ffbf9b; font-size: 10px; }
 
 .contact-section { position: relative; overflow: hidden; border-top: 1px solid var(--line); background: #0d0d10; }
@@ -315,6 +317,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .game-stage { height: 220px; }
   .game-controls { align-items: flex-start; flex-direction: column; }
   .game-controls .button { width: 100%; }
+  .game-actions { width: 100%; }
+  .game-actions .button { width: auto; min-width: 0; flex: 1; padding: 0 9px; font-size: 10px; }
   .contact-inner > .section-overline { margin-top: 39px; }
   .contact-inner h2 { font-size: 47px; }
   .contact-bottom { align-items: flex-start; flex-direction: column; gap: 22px; }

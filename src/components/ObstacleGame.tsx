@@ -8,11 +8,13 @@ type Obstacle = {
   x: number;
   width: number;
   height: number;
+  kind: "ground" | "air";
 };
 
 type GameState = {
   playerY: number;
   playerVelocity: number;
+  isSliding: boolean;
   obstacles: Obstacle[];
   elapsed: number;
   spawnIn: number;
@@ -25,12 +27,15 @@ type GameState = {
 const STORAGE_KEY = "darkfolio-obstacle-game-best";
 const PLAYER_X = 72;
 const PLAYER_WIDTH = 28;
-const PLAYER_HEIGHT = 32;
+const PLAYER_HEIGHT = 50;
+const AIR_HAZARD_HEIGHT = 11;
+const AIR_HAZARD_TOP_OFFSET = 43;
 
 function createGameState(): GameState {
   return {
     playerY: 0,
     playerVelocity: 0,
+    isSliding: false,
     obstacles: [],
     elapsed: 0,
     spawnIn: 0.9,
@@ -48,7 +53,9 @@ function drawGame(
   game: GameState,
 ) {
   const groundY = height - 27;
-  const playerTop = groundY - PLAYER_HEIGHT - game.playerY;
+  const feetY = groundY - game.playerY;
+  const isSliding = game.isSliding && game.playerY === 0;
+  const stride = Math.sin(game.elapsed * 14) * 6;
 
   context.clearRect(0, 0, width, height);
   context.fillStyle = "#0e0d12";
@@ -75,25 +82,67 @@ function drawGame(
   context.lineTo(width, groundY);
   context.stroke();
 
-  context.shadowColor = "rgba(181,154,255,.35)";
-  context.shadowBlur = 18;
-  context.fillStyle = "#b59aff";
-  context.fillRect(PLAYER_X, playerTop, PLAYER_WIDTH, PLAYER_HEIGHT);
+  context.strokeStyle = "#c8b5ff";
+  context.fillStyle = "#c8b5ff";
+  context.lineWidth = 3;
+  context.lineCap = "round";
+  context.lineJoin = "round";
+  context.shadowColor = "rgba(181,154,255,.5)";
+  context.shadowBlur = 10;
+
+  if (isSliding) {
+    context.beginPath();
+    context.arc(PLAYER_X + 23, feetY - 14, 5, 0, Math.PI * 2);
+    context.fill();
+    context.beginPath();
+    context.moveTo(PLAYER_X + 18, feetY - 12);
+    context.lineTo(PLAYER_X + 7, feetY - 9);
+    context.lineTo(PLAYER_X + 2, feetY - 3);
+    context.moveTo(PLAYER_X + 11, feetY - 10);
+    context.lineTo(PLAYER_X + 20, feetY - 4);
+    context.stroke();
+  } else {
+    const centerX = PLAYER_X + PLAYER_WIDTH / 2;
+    const headY = feetY - 43;
+
+    context.beginPath();
+    context.arc(centerX, headY, 6, 0, Math.PI * 2);
+    context.fill();
+    context.beginPath();
+    context.moveTo(centerX, headY + 7);
+    context.lineTo(centerX, feetY - 17);
+    context.moveTo(centerX, feetY - 31);
+    context.lineTo(centerX - 10, feetY - 25 + stride * 0.35);
+    context.lineTo(centerX - 13, feetY - 18 + stride * 0.35);
+    context.moveTo(centerX, feetY - 31);
+    context.lineTo(centerX + 10, feetY - 25 - stride * 0.35);
+    context.lineTo(centerX + 13, feetY - 18 - stride * 0.35);
+    context.moveTo(centerX, feetY - 17);
+    context.lineTo(centerX - 7 - stride * 0.5, feetY - 8);
+    context.lineTo(centerX - 9 - stride, feetY);
+    context.moveTo(centerX, feetY - 17);
+    context.lineTo(centerX + 7 + stride * 0.5, feetY - 8);
+    context.lineTo(centerX + 9 + stride, feetY);
+    context.stroke();
+  }
   context.shadowBlur = 0;
-  context.fillStyle = "#15121d";
-  context.font = "500 18px monospace";
-  context.textAlign = "center";
-  context.textBaseline = "middle";
-  context.fillText("D", PLAYER_X + PLAYER_WIDTH / 2, playerTop + PLAYER_HEIGHT / 2 + 1);
 
   for (const obstacle of game.obstacles) {
-    const obstacleTop = groundY - obstacle.height;
-    context.fillStyle = "#25202f";
-    context.fillRect(obstacle.x, obstacleTop, obstacle.width, obstacle.height);
+    const obstacleTop = obstacle.kind === "air"
+      ? groundY - AIR_HAZARD_TOP_OFFSET
+      : groundY - obstacle.height;
+    const obstacleHeight = obstacle.kind === "air" ? AIR_HAZARD_HEIGHT : obstacle.height;
+    context.fillStyle = obstacle.kind === "air" ? "#332744" : "#25202f";
+    context.fillRect(obstacle.x, obstacleTop, obstacle.width, obstacleHeight);
     context.strokeStyle = "#d1c1ff";
-    context.strokeRect(obstacle.x + 0.5, obstacleTop + 0.5, obstacle.width - 1, obstacle.height - 1);
+    context.strokeRect(obstacle.x + 0.5, obstacleTop + 0.5, obstacle.width - 1, obstacleHeight - 1);
     context.fillStyle = "#b59aff";
-    context.fillRect(obstacle.x + 5, obstacleTop + 6, Math.max(4, obstacle.width - 10), 3);
+    context.fillRect(
+      obstacle.x + 5,
+      obstacleTop + Math.floor(obstacleHeight / 2) - 1,
+      Math.max(4, obstacle.width - 10),
+      3,
+    );
   }
 }
 
@@ -138,6 +187,9 @@ export default function ObstacleGame() {
         context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
       }
     };
+    const stopSliding = () => {
+      gameRef.current.isSliding = false;
+    };
 
     const renderFrame = (time: number) => {
       resizeCanvas();
@@ -155,15 +207,17 @@ export default function ObstacleGame() {
         game.spawnIn -= delta;
 
         if (game.spawnIn <= 0) {
+          const kind = Math.random() < 0.36 ? "air" : "ground";
           game.obstacles.push({
             x: bounds.width + 12,
-            width: 22 + Math.random() * 15,
-            height: 28 + Math.random() * 36,
+            width: kind === "air" ? 42 + Math.random() * 16 : 23 + Math.random() * 14,
+            height: kind === "air" ? AIR_HAZARD_HEIGHT : 22 + Math.random() * 30,
+            kind,
           });
-          game.spawnIn = 1.05 + Math.random() * 0.48;
+          game.spawnIn = Math.max(0.72, 1.4 - game.elapsed * 0.01) + Math.random() * 0.35;
         }
 
-        const speed = 300 + Math.min(game.elapsed * 7, 190);
+        const speed = Math.min(300 + game.elapsed * 9, 900);
         game.obstacles = game.obstacles.filter((obstacle) => {
           obstacle.x -= speed * delta;
           return obstacle.x + obstacle.width > 0;
@@ -177,16 +231,26 @@ export default function ObstacleGame() {
         }
 
         const groundY = bounds.height - 27;
-        const playerTop = groundY - PLAYER_HEIGHT - game.playerY;
-        const hit = game.obstacles.some((obstacle) => (
-          PLAYER_X < obstacle.x + obstacle.width
-          && PLAYER_X + PLAYER_WIDTH > obstacle.x
-          && playerTop < groundY - obstacle.height
-          && playerTop + PLAYER_HEIGHT > groundY - obstacle.height
-        ));
+        const isSliding = game.isSliding && game.playerY === 0;
+        const playerWidth = isSliding ? PLAYER_WIDTH : 20;
+        const playerHeight = isSliding ? 20 : PLAYER_HEIGHT;
+        const playerLeft = PLAYER_X + (PLAYER_WIDTH - playerWidth) / 2;
+        const playerTop = groundY - playerHeight - game.playerY;
+        const hit = game.obstacles.some((obstacle) => {
+          const obstacleTop = obstacle.kind === "air"
+            ? groundY - AIR_HAZARD_TOP_OFFSET
+            : groundY - obstacle.height;
+          const obstacleHeight = obstacle.kind === "air" ? AIR_HAZARD_HEIGHT : obstacle.height;
+
+          return playerLeft < obstacle.x + obstacle.width
+            && playerLeft + playerWidth > obstacle.x
+            && playerTop < obstacleTop + obstacleHeight
+            && playerTop + playerHeight > obstacleTop;
+        });
 
         if (hit) {
           game.ended = true;
+          game.isSliding = false;
           phaseRef.current = "over";
           setScore(game.score);
           setPhase("over");
@@ -215,10 +279,12 @@ export default function ObstacleGame() {
     resizeCanvas();
     animationFrame = window.requestAnimationFrame(renderFrame);
     window.addEventListener("resize", resizeCanvas);
+    window.addEventListener("blur", stopSliding);
 
     return () => {
       window.cancelAnimationFrame(animationFrame);
       window.removeEventListener("resize", resizeCanvas);
+      window.removeEventListener("blur", stopSliding);
     };
   }, []);
 
@@ -239,13 +305,31 @@ export default function ObstacleGame() {
     const game = gameRef.current;
     if (game.playerY === 0) {
       game.playerVelocity = 610;
+      game.isSliding = false;
     }
   };
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.code === "ArrowDown") {
+      event.preventDefault();
+      if (phaseRef.current === "playing") gameRef.current.isSliding = true;
+      return;
+    }
     if (event.code !== "Space" && event.code !== "ArrowUp") return;
     event.preventDefault();
     if (!event.repeat) jumpOrStart();
+  };
+
+  const handleKeyUp = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.code === "ArrowDown") gameRef.current.isSliding = false;
+  };
+
+  const startSliding = () => {
+    if (phaseRef.current === "playing") gameRef.current.isSliding = true;
+  };
+
+  const stopSliding = () => {
+    gameRef.current.isSliding = false;
   };
 
   const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
@@ -257,7 +341,7 @@ export default function ObstacleGame() {
   const statusText = phase === "ready"
     ? "스페이스바, ↑ 키 또는 화면을 눌러 시작하세요."
     : phase === "playing"
-      ? "장애물을 피해 달리세요!"
+      ? "스페이스바 / ↑ 점프 · ↓ 또는 버튼을 누르고 슬라이드"
       : "충돌했어요. 다시 도전해 보세요.";
 
   return (
@@ -276,9 +360,10 @@ export default function ObstacleGame() {
         </div>
 
         <div
-          aria-label="장애물 피하기 게임. 스페이스바, 위쪽 화살표, 터치 또는 클릭으로 점프합니다."
+          aria-label="장애물 피하기 게임. 스페이스바와 위쪽 화살표로 점프하고, 아래쪽 화살표를 누르는 동안 슬라이드합니다. 터치로도 조작할 수 있습니다."
           className="game-stage"
           onKeyDown={handleKeyDown}
+          onKeyUp={handleKeyUp}
           onPointerDown={handlePointerDown}
           ref={stageRef}
           tabIndex={0}
@@ -294,13 +379,41 @@ export default function ObstacleGame() {
 
         <div className="game-controls">
           <p aria-live="polite" className="game-status">{statusText}</p>
-          <button
-            className="button button-primary"
-            onClick={jumpOrStart}
-            type="button"
-          >
-            {phase === "ready" ? "게임 시작" : phase === "playing" ? "점프하기 ↑" : "다시 도전"}
-          </button>
+          <div className="game-actions">
+            <button
+              className="button button-primary"
+              onClick={jumpOrStart}
+              type="button"
+            >
+              {phase === "ready" ? "게임 시작" : phase === "playing" ? "점프하기 ↑" : "다시 도전"}
+            </button>
+            {phase === "playing" && (
+              <button
+                aria-label="누르고 있는 동안 슬라이드"
+                className="button button-secondary game-slide-button"
+                onBlur={stopSliding}
+                onKeyDown={(event) => {
+                  if (event.code === "Space" || event.code === "Enter") {
+                    event.preventDefault();
+                    startSliding();
+                  }
+                }}
+                onKeyUp={(event) => {
+                  if (event.code === "Space" || event.code === "Enter") stopSliding();
+                }}
+                onPointerCancel={stopSliding}
+                onPointerDown={(event) => {
+                  event.preventDefault();
+                  startSliding();
+                }}
+                onPointerLeave={stopSliding}
+                onPointerUp={stopSliding}
+                type="button"
+              >
+                누르고 슬라이드 ↓
+              </button>
+            )}
+          </div>
         </div>
         {!storageAvailable && (
           <p className="game-storage-warning" role="status">
