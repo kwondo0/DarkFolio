@@ -1,5 +1,4 @@
 import Link from "next/link";
-import ObstacleGame from "@/components/ObstacleGame";
 import ProjectCard from "@/components/ProjectCard";
 import { connectToDatabase } from "@/lib/db";
 import { Profile, Project } from "@/lib/models";
@@ -87,11 +86,9 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <ObstacleGame />
-
       <section className="contact-section section-pad" id="contact">
         <div className="container contact-inner">
-          <div className="section-label"><span>04 / GET IN TOUCH</span><i /></div>
+          <div className="section-label"><span>03 / GET IN TOUCH</span><i /></div>
           <p className="section-overline">HAVE A GOOD IDEA?</p>
           <h2>함께 만들<br />멋진 것을 <span>기다립니다.</span></h2>
           <div className="contact-bottom"><p>새로운 기회, 협업, 혹은 가벼운 인사까지<br />언제든 편하게 연락해 주세요.</p><div className="contact-links">{profile.email ? <a href={`mailto:${profile.email}`}>{profile.email} <span>↗</span></a> : <Link href="/admin">연락처 등록하기 <span>↗</span></Link>}{profile.githubUrl && <a href={profile.githubUrl} rel="noreferrer" target="_blank">GitHub <span>↗</span></a>}</div></div>

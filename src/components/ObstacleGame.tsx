@@ -347,7 +347,7 @@ export default function ObstacleGame() {
   return (
     <section className="game-section section-pad" id="game">
       <div className="container">
-        <div className="section-label"><span>03 / TAKE A BREAK</span><i /></div>
+        <div className="section-label"><span>PLAY / 01</span><i /></div>
         <div className="game-heading">
           <div>
             <p className="section-overline">A TINY ARCADE</p>

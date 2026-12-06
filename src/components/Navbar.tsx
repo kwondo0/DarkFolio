@@ -26,7 +26,7 @@ export default function Navbar() {
         <div className={`nav-links ${open ? "nav-links-open" : ""}`}>
           <Link href="/#about" onClick={() => setOpen(false)}>소개</Link>
           <Link href="/#projects" onClick={() => setOpen(false)}>프로젝트</Link>
-          <Link href="/#game" onClick={() => setOpen(false)}>미니게임</Link>
+          <Link href="/games" onClick={() => setOpen(false)}>미니게임</Link>
           <Link href="/#contact" onClick={() => setOpen(false)}>연락처</Link>
           <Link className="nav-admin" href="/admin" onClick={() => setOpen(false)}>관리자 ↗</Link>
         </div>
