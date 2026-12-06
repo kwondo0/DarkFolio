@@ -161,6 +161,80 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .game-slide-button { touch-action: none; user-select: none; }
 .game-storage-warning { margin: 12px 0 0; color: #ffbf9b; font-size: 10px; }
 
+.games-intro { border-bottom: 1px solid var(--line); background: radial-gradient(ellipse at 75% 15%, rgba(181,154,255,.09), transparent 40%); }
+.games-intro-content { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-top: 40px; }
+.games-intro-content .section-overline { margin-bottom: 13px; }
+.games-intro h1 { margin: 0; font-size: clamp(52px, 8vw, 88px); letter-spacing: -.09em; line-height: 1; }
+.games-shortcuts { display: flex; flex-wrap: wrap; gap: 10px; }
+.games-shortcuts a { display: inline-flex; min-height: 39px; align-items: center; gap: 15px; padding: 0 12px; border: 1px solid var(--line); color: #b7b3bf; font: 8px var(--mono); letter-spacing: .07em; transition: border-color .2s, color .2s; }
+.games-shortcuts a:hover { border-color: var(--purple); color: #fff; }
+.games-shortcuts span { color: var(--purple); }
+
+.rhythm-section { border-top: 1px solid var(--line); background: var(--bg); }
+.rhythm-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin: 37px 0 30px; }
+.rhythm-heading .section-overline { margin-bottom: 15px; }
+.rhythm-heading h2 { margin: 0; font-size: clamp(38px, 5vw, 58px); letter-spacing: -.08em; line-height: 1.12; }
+.rhythm-heading h2 span { color: #77747e; }
+.rhythm-heading > p { margin: 0 0 5px; color: var(--muted); font-size: 11px; line-height: 1.9; }
+.rhythm-game { padding: 20px; border: 1px solid var(--line); background: #101013; }
+.rhythm-game:focus-visible { outline: 1px solid var(--purple); outline-offset: 3px; }
+.rhythm-difficulty { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; padding-bottom: 15px; border-bottom: 1px solid var(--line); }
+.rhythm-difficulty > span { color: #aaa6b1; font-size: 10px; }
+.rhythm-difficulty-options { display: flex; gap: 8px; }
+.rhythm-difficulty-options button { display: flex; min-width: 118px; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); background: #0c0b10; color: #aaa6b1; cursor: pointer; }
+.rhythm-difficulty-options button:hover:not(:disabled) { border-color: rgba(181,154,255,.55); }
+.rhythm-difficulty-options button.rhythm-difficulty-active { border-color: var(--purple); background: rgba(181,154,255,.1); color: #eeeaf6; }
+.rhythm-difficulty-options button:disabled { cursor: not-allowed; opacity: .7; }
+.rhythm-difficulty-options strong { font-size: 11px; font-weight: 600; }
+.rhythm-difficulty-options small { color: var(--purple); font: 9px var(--mono); }
+.rhythm-battlefield { display: grid; grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr); align-items: center; gap: 18px; margin-bottom: 20px; }
+.rhythm-fighter { display: flex; min-width: 0; align-items: center; gap: 13px; }
+.rhythm-monster { flex-direction: row-reverse; }
+.rhythm-player-art { width: 48px; height: 58px; flex: 0 0 auto; fill: none; stroke: #c8b5ff; stroke-linecap: round; stroke-linejoin: round; stroke-width: 3; filter: drop-shadow(0 0 8px rgba(181,154,255,.3)); }
+.rhythm-monster-art { width: 70px; height: 62px; flex: 0 0 auto; fill: #b59aff; filter: drop-shadow(0 0 12px rgba(181,154,255,.28)); }
+.rhythm-monster-eye { fill: #17131f; }
+.rhythm-monster-mouth, .rhythm-monster-mark { fill: none; stroke: #17131f; stroke-linecap: round; stroke-width: 4; }
+.rhythm-fighter-info { min-width: 0; flex: 1; }
+.rhythm-fighter-name { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.rhythm-monster .rhythm-fighter-name { flex-direction: row-reverse; }
+.rhythm-fighter-name span, .rhythm-scoreboard > div > span { color: #85828d; font: 8px var(--mono); letter-spacing: .1em; }
+.rhythm-fighter-name strong { color: #eeeaf6; font: 12px var(--mono); }
+.rhythm-health { height: 7px; overflow: hidden; border: 1px solid rgba(255,255,255,.12); background: #09090b; }
+.rhythm-health > span { display: block; height: 100%; transition: width .18s ease; }
+.rhythm-health-player { background: linear-gradient(90deg, #8270d4, #c8b5ff); }
+.rhythm-health-monster { margin-left: auto; background: linear-gradient(90deg, #c8b5ff, #8870d8); }
+.rhythm-versus { color: #77747e; font: 9px var(--mono); text-align: center; }
+.rhythm-scoreboard { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; padding: 11px 14px; border: 1px solid rgba(255,255,255,.07); background: rgba(255,255,255,.02); }
+.rhythm-scoreboard > div { display: flex; align-items: baseline; gap: 9px; }
+.rhythm-scoreboard strong { color: #e8e2f5; font: 15px var(--mono); }
+.rhythm-scoreboard strong small { color: var(--purple); font-size: 8px; }
+.rhythm-track { position: relative; height: 270px; overflow: hidden; border: 1px solid rgba(255,255,255,.1); background: #0c0b10; }
+.rhythm-lanes { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.rhythm-lane { position: relative; border-right: 1px solid rgba(255,255,255,.07); background: linear-gradient(180deg, rgba(255,255,255,.015), rgba(181,154,255,.035)); }
+.rhythm-lane:last-child { border-right: 0; }
+.rhythm-lane span { position: absolute; top: 83%; left: 50%; display: grid; width: 30px; height: 30px; place-items: center; transform: translate(-50%,-50%); border: 1px solid rgba(255,255,255,.2); background: #15131b; color: #d7d1e4; font: 10px var(--mono); }
+.rhythm-lane-q span, .rhythm-note-q, .rhythm-input-q { --lane-color: #b59aff; }
+.rhythm-lane-w span, .rhythm-note-w, .rhythm-input-w { --lane-color: #76d9cb; }
+.rhythm-lane-e span, .rhythm-note-e, .rhythm-input-e { --lane-color: #ff9fca; }
+.rhythm-lane-r span, .rhythm-note-r, .rhythm-input-r { --lane-color: #f3c879; }
+.rhythm-lane-q span, .rhythm-lane-w span, .rhythm-lane-e span, .rhythm-lane-r span { border-color: color-mix(in srgb, var(--lane-color) 45%, transparent); color: var(--lane-color); }
+.rhythm-hit-line { position: absolute; z-index: 1; top: 78%; right: 0; left: 0; height: 2px; background: linear-gradient(90deg, transparent, rgba(200,181,255,.8) 12%, rgba(200,181,255,.8) 88%, transparent); box-shadow: 0 0 12px rgba(181,154,255,.3); }
+.rhythm-note { position: absolute; z-index: 2; width: 48px; height: 13px; transform: translate(-50%,-50%); border: 1px solid var(--lane-color); border-radius: 3px; background: color-mix(in srgb, var(--lane-color) 68%, #17131f); box-shadow: 0 0 14px color-mix(in srgb, var(--lane-color) 40%, transparent); }
+.rhythm-judgement { position: absolute; z-index: 3; top: 67%; left: 50%; transform: translate(-50%,-50%); font: 10px var(--mono); letter-spacing: .16em; text-shadow: 0 0 15px currentColor; }
+.rhythm-judgement-perfect { color: #c8b5ff; }
+.rhythm-judgement-good { color: #76d9cb; }
+.rhythm-judgement-miss { color: #ff8e9b; }
+.rhythm-overlay { position: absolute; z-index: 4; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: rgba(9,9,11,.75); text-align: center; }
+.rhythm-overlay strong { color: #e8e2f5; font-size: 19px; letter-spacing: -.04em; }
+.rhythm-overlay span { color: #a7a3ad; font-size: 10px; }
+.rhythm-inputs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 9px; }
+.rhythm-input { min-height: 43px; border: 1px solid color-mix(in srgb, var(--lane-color) 45%, transparent); background: color-mix(in srgb, var(--lane-color) 10%, #101013); color: var(--lane-color); cursor: pointer; font: 12px var(--mono); touch-action: manipulation; user-select: none; transition: background .15s, transform .15s; }
+.rhythm-input:active { transform: translateY(1px); background: color-mix(in srgb, var(--lane-color) 24%, #101013); }
+.rhythm-input:focus-visible { outline: 1px solid var(--lane-color); outline-offset: 2px; }
+.rhythm-controls { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 15px; }
+.rhythm-status { margin: 0; color: #a7a3ad; font-size: 10px; }
+.rhythm-audio-warning { margin: 11px 0 0; color: #ffbf9b; font-size: 10px; }
+
 .contact-section { position: relative; overflow: hidden; border-top: 1px solid var(--line); background: #0d0d10; }
 .contact-inner { position: relative; min-height: 370px; }
 .contact-inner > .section-overline { margin-top: 53px; }
@@ -319,6 +393,33 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .game-controls .button { width: 100%; }
   .game-actions { width: 100%; }
   .game-actions .button { width: auto; min-width: 0; flex: 1; padding: 0 9px; font-size: 10px; }
+  .games-intro-content { align-items: flex-start; flex-direction: column; gap: 22px; margin-top: 30px; }
+  .games-intro h1 { font-size: 58px; }
+  .games-shortcuts { width: 100%; }
+  .games-shortcuts a { flex: 1; justify-content: space-between; gap: 8px; padding: 0 9px; font-size: 7px; }
+  .rhythm-heading { align-items: flex-start; flex-direction: column; gap: 18px; margin: 30px 0 24px; }
+  .rhythm-heading h2 { font-size: 42px; }
+  .rhythm-game { padding: 12px; }
+  .rhythm-difficulty { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .rhythm-difficulty-options { width: 100%; }
+  .rhythm-difficulty-options button { min-width: 0; flex: 1; padding: 9px 8px; }
+  .rhythm-battlefield { grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr); gap: 7px; margin-bottom: 14px; }
+  .rhythm-fighter { gap: 6px; }
+  .rhythm-player-art { width: 34px; height: 47px; }
+  .rhythm-monster-art { width: 48px; height: 46px; }
+  .rhythm-fighter-name { gap: 4px; margin-bottom: 6px; }
+  .rhythm-fighter-name span { font-size: 6px; letter-spacing: .04em; }
+  .rhythm-fighter-name strong { font-size: 10px; }
+  .rhythm-versus { font-size: 7px; }
+  .rhythm-scoreboard { padding: 9px 7px; }
+  .rhythm-scoreboard > div { flex-direction: column; gap: 3px; }
+  .rhythm-scoreboard > div > span { font-size: 6px; }
+  .rhythm-scoreboard strong { font-size: 12px; }
+  .rhythm-track { height: 228px; }
+  .rhythm-note { width: 38px; height: 12px; }
+  .rhythm-controls { align-items: stretch; flex-direction: column; }
+  .rhythm-controls .button { width: 100%; }
+  .rhythm-status { min-height: 16px; }
   .contact-inner > .section-overline { margin-top: 39px; }
   .contact-inner h2 { font-size: 47px; }
   .contact-bottom { align-items: flex-start; flex-direction: column; gap: 22px; }
