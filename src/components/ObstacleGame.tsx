@@ -170,7 +170,7 @@ export default function ObstacleGame() {
         });
 
         game.playerY += game.playerVelocity * delta;
-        game.playerVelocity += 1550 * delta;
+        game.playerVelocity -= 1550 * delta;
         if (game.playerY < 0) {
           game.playerY = 0;
           game.playerVelocity = 0;
@@ -238,7 +238,7 @@ export default function ObstacleGame() {
 
     const game = gameRef.current;
     if (game.playerY === 0) {
-      game.playerVelocity = -610;
+      game.playerVelocity = 610;
     }
   };
 
